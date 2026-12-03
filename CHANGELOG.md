@@ -4,6 +4,23 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `claude-review-loop` skill (maintenance, user-invoked): runs the Claude bot
+  review on the current PR until the bot has no notes. It posts
+  `@claude review`, waits for the bot's answer with the read-only helper
+  `wait-for-bot.sh` (`done` / `no-trigger` / `run-ended` / `timeout`),
+  classifies the answer clean or notes (minor notes count), sends notes through
+  `address-pr-comments` (whose reply re-triggers the bot), and stops after 5 fix
+  rounds. A clean answer gets 👀 and a hand-off comment ("Waiting for human
+  review", no `@`); any stop ends with a report and no hand-off. A rerun picks
+  up where the PR stands instead of posting a second request.
+- `CLAUDE.snippet.md` "PR review replies": the request `claude-review-loop`
+  posts is the one other place for `@claude review`; its hand-off comment never
+  contains `@claude`. `BEADS_WORKFLOW.md` and `PRIME.md` point to the skill.
+
 ## [1.5.0] - 2026-11-26
 
 The executor chain now proves what it claims: verification and review cover the

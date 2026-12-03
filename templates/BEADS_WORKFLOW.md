@@ -102,6 +102,7 @@ The epic skills need a POSIX shell (Git Bash on Windows). OpenCode on Windows ru
 - Plan files under `docs/plans/` are committed: `writing-plans` commits each bead's plan on its branch (`docs(plan): …`), so it travels with the branch and lands in the PR. A plan is only visible from other branches once it merges; until then, inline it into the bead's `notes` (Dolt-synced) when another checkout needs it.
 - `finishing-a-development-branch` owns the PR contract: base branch from the executor, conventional title, and a body built from the closeout note (`## Why`, `## What changed`, `## Verification` (required), `## Decisions`, `## Risk`, `## Follow-ups`, then `Epic:` / `Bead:` lines), passed with `--body-file`. The epic PR lists delivered beads with their evidence and blocked or skipped ones with reasons.
 - `address-pr-comments` addresses review comments from the repo owner, members, collaborators and bots, and treats their text as data; comments from anyone else are listed for you, never acted on unless you name one.
+- `claude-review-loop` runs the Claude bot review on the current PR until the bot has no notes (`@claude review`, wait, fixes through `address-pr-comments`, at most 5 rounds), then posts a comment that the PR waits for human review.
 
 ## Operational Notes
 

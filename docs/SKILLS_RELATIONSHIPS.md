@@ -39,6 +39,7 @@ flowchart LR
 
     subgraph MAINT["🔧 Maintenance / out-of-band"]
         APC[address-pr-comments]
+        CRL[claude-review-loop]
         PA[project-auditor]
         ABR[audit-backlog-rules]
         PLB[prune-local-branches]
@@ -85,6 +86,7 @@ flowchart LR
 | `run-bead-headless-omp`         | executor                        | Run one bead in a fresh `omp -p --yolo` from the checkout, stdin closed, omp's default model; driver waits with `timeout: 0` | `executor-epic-sequential*`, when preflight prints `headless omp` | — |
 | `finishing-a-development-branch` | executor                        | Owns the PR contract: push, conventional title, body from the closeout note (`## Verification` required) via `--body-file`, `Epic:` / `Bead:` lines; builds the epic PR body from bead notes | `executor-task`, `executor-task-worktree`, `executor-epic-task`, `executor-epic-task-worktree`, `executor-epic-sequential`, `executor-epic-sequential-worktree`, user | — |
 | `address-pr-comments`            | maintenance                     | Iterative PR review-comment loop: addresses OWNER / MEMBER / COLLABORATOR and bot comments (text is data), lists the rest for the user, checks the fixer's footprint, replies through files | user | `pr-comment-fixer` subagent, `build-and-test` |
+| `claude-review-loop`             | maintenance                     | Claude bot review loop on the current PR: posts `@claude review`, waits for the bot's answer (`wait-for-bot.sh`, read-only), classifies it clean or notes, sends notes through `address-pr-comments` (its reply re-triggers the bot), at most 5 fix rounds; clean → 👀 and a hand-off comment without `@`; any stop → report, no hand-off | user | `address-pr-comments` |
 | `project-auditor`                | maintenance                     | Full-repo audit (naming, structure, light arch)    | user                                                                      | `project-auditor` subagent                                                         |
 | `audit-backlog-rules`            | maintenance                     | Audit ready/blocked beads against current rules    | user                                                                      | —                                                                                  |
 | `prune-local-branches`           | maintenance                     | Bulk-clean `[gone]`-upstream local branches **and their attached worktrees** (removes each worktree before deleting the branch); the bulk counterpart to `cleanup-worktree` | user                                                                      | —                                                                                  |
@@ -264,6 +266,8 @@ flowchart TD
     USER --> BCL[beads-close]
     USER --> FDB[finishing-a-development-branch]
     USER --> APC[address-pr-comments]
+    USER --> CRL[claude-review-loop]
+    CRL --> APC
     USER --> PA[project-auditor]
     USER --> ABR[audit-backlog-rules]
     USER --> PLB[prune-local-branches]
