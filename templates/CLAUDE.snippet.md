@@ -6,6 +6,8 @@ Only append `@claude review` when posting a reply to a **conversation comment au
 
 Do **not** include `@claude review` in replies to human reviewer inline thread comments or in any other conversation comments.
 
+The one other place: the `@claude review` request the `claude-review-loop` skill posts to start a review round. Its hand-off comment ("Waiting for human review") never contains `@claude`.
+
 ## Issue tracking
 
 This repo uses `bd` for issue tracking. Use `bd`, not markdown TODO files or alternate trackers.

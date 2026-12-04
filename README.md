@@ -119,6 +119,7 @@ executor-epic-sequential-worktree <epic-id>   # same, but in an isolated worktre
 Other useful skills you'll reach for:
 
 - `address-pr-comments` — when a reviewer left comments on your PR
+- `claude-review-loop` — when the PR is ready for the Claude bot review: it requests it, fixes the notes, repeats until the bot has none and hands the PR to human review
 - `finishing-a-development-branch` — push and open the PR
 - `audit-backlog-rules` — re-check the backlog after editing project rules
 - `requesting-code-review` — get a review of the current change before merging
@@ -178,6 +179,7 @@ Other useful skills you'll reach for:
 | -------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | `requesting-code-review`         | Dispatches the `code-reviewer` subagent on the whole change (`<BASE>..HEAD`) and runs the fix loop: prove, fix, re-verify, one re-review | Once per bead, after verification; before merging                            |
 | `address-pr-comments`            | Pulls unresolved PR threads from trusted authors → fixes via `pr-comment-fixer` → checks its footprint → verifies → push → reply; lists other authors' comments for you | When new review comments arrive on the current PR                            |
+| `claude-review-loop`             | Posts `@claude review`, waits for the bot's answer (`wait-for-bot.sh`), sends notes through `address-pr-comments`, repeats until the bot has none (at most 5 rounds), then comments that the PR waits for human review | When the PR is ready for the Claude bot review                               |
 | `attach-web-screenshots`         | Takes screenshots of a running web app and attaches them to the open PR               | After implementing a UI feature, before or alongside review                  |
 | `finishing-a-development-branch` | Pushes the branch and opens the PR with a body built from the closeout note (verification evidence required) | When all work on a feature branch is done and verified                       |
 
