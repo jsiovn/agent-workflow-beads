@@ -1,0 +1,93 @@
+name: Release
+
+# Creates the annotated tag v<version> and the GitHub release when the version in package.json
+# changes on the default branch. The notes are that version's section of CHANGELOG.md.
+#
+# GATED ON THE VERSION: a push whose version is already tagged and released is a no-op. Tag and
+# release are decided separately, so a run that stopped halfway completes the rest when re-run.
+#
+# It does NOT publish to npm: the owner runs `npm publish` by hand.
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'package.json'
+      - 'CHANGELOG.md'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # workflow_dispatch can run from any branch.
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Read the version and what is already released
+        id: gate
+        run: |
+          set -euo pipefail
+          version=$(jq -r '.version // ""' package.json)
+          if ! printf '%s' "$version" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Malformed version '$version' in package.json."; exit 1
+          fi
+          existing=$(git ls-remote --tags origin "refs/tags/v$version")
+          if [ -n "$existing" ]; then tag=false; else tag=true; fi
+          if gh release view "v$version" >/dev/null 2>&1; then release=false; else release=true; fi
+          if [ "$tag" = false ] && [ "$release" = false ]; then
+            echo "::notice::v$version is already released. Bump 'version' in package.json to release."
+          fi
+          {
+            echo "version=$version"
+            echo "tag=$tag"
+            echo "release=$release"
+          } | tee -a "$GITHUB_OUTPUT"
+
+      - name: Extract the release notes from CHANGELOG.md
+        if: steps.gate.outputs.tag == 'true' || steps.gate.outputs.release == 'true'
+        env:
+          VERSION: ${{ steps.gate.outputs.version }}
+        run: |
+          set -euo pipefail
+          awk -v v="$VERSION" '
+            index($0, "## [" v "]") == 1 { on = 1; next }
+            on && /^## \[/ { exit }
+            on { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/release_notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/release_notes.md"; then
+            echo "::error::CHANGELOG.md has no non-empty '## [$VERSION]' section."; exit 1
+          fi
+
+      - name: Create the tag
+        if: steps.gate.outputs.tag == 'true'
+        env:
+          VERSION: ${{ steps.gate.outputs.version }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git tag -a "v$VERSION" -m "v$VERSION"
+          git push origin "refs/tags/v$VERSION"
+
+      - name: Create the release
+        if: steps.gate.outputs.release == 'true'
+        env:
+          VERSION: ${{ steps.gate.outputs.version }}
+        run: |
+          set -euo pipefail
+          gh release create "v$VERSION" --verify-tag --title "v$VERSION" \
+            --notes-file "$RUNNER_TEMP/release_notes.md"
