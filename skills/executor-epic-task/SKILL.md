@@ -1,13 +1,13 @@
 ---
 name: executor-epic-task
-description: 'Run a full executor cycle for one bead on a fresh feature branch off its parent epic branch (epic/<epic-bead-id>): WIP-commit any in-flight work on the current branch, switch to the epic branch, pull, create feat/<bead-id>-<short-slug>, execute the bead end-to-end, then push and open a PR targeting the epic branch. Use when the user wants a single bead delivered as its own PR into an in-progress epic branch instead of main.'
+description: 'Run a full executor cycle for one bead on a fresh feature branch off its parent epic branch (epic/<epic-bead-id>): WIP-commit any in-flight work on the current branch, switch to the epic branch, pull, create feat/<bead-id>-<short-slug>, execute the bead end-to-end, then push and open a PR targeting the epic branch. Use when the user wants a single bead delivered as its own PR into an in-progress epic branch instead of the default branch.'
 ---
 
 # Executor Epic Task
 
 Run exactly one full executor cycle for one bead, isolated on a fresh feature branch cut from the latest epic branch (`epic/<epic-bead-id>`), and deliver it as a PR that targets that epic branch.
 
-This is the preferred manual path when an epic has its own long-lived integration branch (so the epic can land in main as one merge) and each child bead should ship as its own PR into that epic branch.
+This is the preferred manual path when an epic has its own long-lived integration branch (so the epic can land in the default branch as one merge) and each child bead should ship as its own PR into that epic branch.
 
 ## Steps
 
@@ -96,7 +96,7 @@ This is the preferred manual path when an epic has its own long-lived integratio
 
 13. If build/test fails and the fix is still in scope, return to implementation and retry. Review fixes take the same loop: fix → commit → `build-and-test` on the whole change → `verification-before-completion` (`requesting-code-review` step 3).
 
-14. After successful close, finalize the branch by following the **`finishing-a-development-branch`** skill with `<BASE_BRANCH>` = `<EPIC_BRANCH>` (not main) and the trailer lines `Epic: <EPIC_BEAD_ID>` and `Bead: <BEAD_ID>`. It verifies the branch, pushes, writes the title and the body (built from the closeout note, verification evidence included) and opens the PR. Report the PR URL.
+14. After successful close, finalize the branch by following the **`finishing-a-development-branch`** skill with `<BASE_BRANCH>` = `<EPIC_BRANCH>` (not the default branch) and the trailer lines `Epic: <EPIC_BEAD_ID>` and `Bead: <BEAD_ID>`. It verifies the branch, pushes, writes the title and the body (built from the closeout note, verification evidence included) and opens the PR. Report the PR URL.
 
 15. Stop with a concise summary: bead id, epic id, `<EPIC_BRANCH>` (PR base), `<BRANCH_NAME>`, PR URL, and a one-line note if a WIP commit was left on `<PREV_BRANCH>` so the user knows where to return.
 

@@ -1,11 +1,11 @@
 ---
 name: executor-task
-description: 'Run a full executor cycle for one bead on a fresh feature branch off main: WIP-commit any in-flight work on the current branch, switch to main, pull, create feat/<bead-id>-<short-slug>, execute the bead end-to-end, then push and open a PR. Use when the user wants a single bead delivered as its own PR.'
+description: 'Run a full executor cycle for one bead on a fresh feature branch off the default branch: WIP-commit any in-flight work on the current branch, switch to the default branch, pull, create feat/<bead-id>-<short-slug>, execute the bead end-to-end, then push and open a PR. Use when the user wants a single bead delivered as its own PR.'
 ---
 
 # Executor Task
 
-Run exactly one full executor cycle for one bead, isolated on a fresh feature branch cut from the latest main, and deliver it as a PR.
+Run exactly one full executor cycle for one bead, isolated on a fresh feature branch cut from the latest default branch, and deliver it as a PR.
 
 This is the preferred manual path when each bead should ship as its own pull request and the working tree may have unrelated in-flight changes that should be preserved, not lost.
 

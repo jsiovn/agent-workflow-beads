@@ -64,12 +64,12 @@ Rules that hold across the chain:
 
 Pick the executor variant by base branch and isolation:
 
-- **PR base = main, current checkout:** `executor-task`
-- **PR base = main, isolated worktree (parallel-safe):** `executor-task-worktree`
+- **PR base = the default branch, current checkout:** `executor-task`
+- **PR base = the default branch, isolated worktree (parallel-safe):** `executor-task-worktree`
 - **PR base = the bead's parent epic branch (`epic/<epic-bead-id>`), current checkout:** `executor-epic-task`
 - **PR base = epic branch, isolated worktree:** `executor-epic-task-worktree`
 
-Use the `epic-*` variants when the whole epic should land in main as one merge and each child bead ships as its own PR into that epic branch. The epic variants resolve `<epic-bead-id>` from the task bead's parent epic; if the epic branch doesn't exist yet, they create it from the latest default branch.
+Use the `epic-*` variants when the whole epic should land in the default branch as one merge and each child bead ships as its own PR into that epic branch. The epic variants resolve `<epic-bead-id>` from the task bead's parent epic; if the epic branch doesn't exist yet, they create it from the latest default branch.
 
 To run an **entire epic unattended** on a single branch instead of one bead at a time:
 

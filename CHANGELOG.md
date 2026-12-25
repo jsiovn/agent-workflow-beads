@@ -23,9 +23,17 @@ another skill.
   that state.
 - `executor-epic-sequential`, `executor-epic-sequential-worktree`: the note on
   ignored runner names no longer refers to older versions of the skill.
+- The managed `CLAUDE.md` / `AGENTS.md` blocks, `BEADS_WORKFLOW.md`, `PRIME.md` and
+  the executor skills say "the default branch" instead of `main`, which is wrong in
+  a repo whose default branch has another name.
+- `create-new-worktree`: `docs/plans/` is still never copied, but no longer listed
+  among the files whose copy corrupts Beads state.
 
 ### Fixed
 
+- The `bd dep add` example in the managed `CLAUDE.md` / `AGENTS.md` blocks and
+  `PRIME.md` had no `--type`. `bd` then creates a `blocks` edge, not a parent link;
+  the example now passes `--type parent-child` for a child of an epic.
 - Paths that do not exist downstream: the visual companion guide in
   `brainstorming` (its `scripts/` paths now say what they are relative to), the
   retired `manage_gitignore.py` in `create-new-worktree`, and the template-only
