@@ -83,6 +83,8 @@ Never commit a failing test on its own: on a shared epic branch a red commit bre
 
 ## Task Structure
 
+This shows the shape of a task. Use the repo's own language, paths and test commands in place of the Python ones.
+
 ````markdown
 ### Task N: [Component Name]
 
@@ -151,7 +153,7 @@ Include:
 - **Success criteria** - what output or behavior means "it works"
 - **Working directory and prerequisites** - when commands must run from a specific directory, need env vars, require a device, container, browser, fixture data, or seeded state
 
-The verification section must be executable without guesswork. Assume the repo is still using the generic stage-1 `build-and-test` skill unless a repo-specific specialization already exists.
+The verification section must be executable without guesswork. Read the repo's `build-and-test` skill first: when it is specialized for this repo, take the commands from it; when it is still the generic stage-1 version, work them out from the repo. Either way, write them out in the plan.
 
 That means:
 
@@ -162,7 +164,7 @@ That means:
 - say when manual browser inspection is required and what to look for
 - state whether a missing optional dependency such as a seeded database, a running service, or a live external API should fail the bead or downgrade the check to a skipped optional smoke test
 
-Example:
+Example for a web app; it shows the level of detail, not the commands to use:
 
 ```markdown
 ## Verification

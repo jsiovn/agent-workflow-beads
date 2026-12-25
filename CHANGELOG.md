@@ -4,6 +4,38 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.1] - 2026-12-26
+
+Corrections to skill text that was wrong in a downstream repo or contradicted
+another skill.
+
+### Changed
+
+- `beads-planner`, `plan-beads`: a planner session no longer copies the settled
+  plan into `docs/plans/`. The copy stayed untracked and made the tree dirty,
+  which stops `executor-task` on the default branch and
+  `executor-epic-sequential`. The plan goes into the bead notes only.
+- `writing-plans`: take verification commands from the repo's `build-and-test`
+  when it is specialized; the Python and web-app examples are marked as shape
+  only.
+- `verification-before-completion`: the red-green check follows the method in the
+  repo's `build-and-test`, else takes the fix out as a patch and never commits
+  that state.
+- `executor-epic-sequential`, `executor-epic-sequential-worktree`: the note on
+  ignored runner names no longer refers to older versions of the skill.
+
+### Fixed
+
+- Paths that do not exist downstream: the visual companion guide in
+  `brainstorming` (its `scripts/` paths now say what they are relative to), the
+  retired `manage_gitignore.py` in `create-new-worktree`, and the template-only
+  `agents/code-reviewer.md` in `requesting-code-review`.
+
+### Removed
+
+- `brainstorming/spec-document-reviewer-prompt.md`: no skill used it, and this
+  workflow writes no spec document.
+
 ## [1.6.0] - 2026-12-11
 
 ### Added

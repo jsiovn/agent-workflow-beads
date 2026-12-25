@@ -86,9 +86,11 @@ Skip any step = lying, not verifying
 **Regression tests (TDD Red-Green):**
 
 ```
-✅ Write → Run (pass) → Revert fix → Run (MUST FAIL) → Restore → Run (pass)
+✅ Write → Run with the fix (pass) → Run without it (MUST FAIL) → Run with the fix again (pass)
 ❌ "I've written a regression test" (without red-green verification)
 ```
+
+For the run without the fix, use the method the repo's `build-and-test` gives, such as a scratch copy. If it gives none, save the fix as a patch, take it out of the working tree, run, and put it back. Never commit the state without the fix. Before the last run, check with `git diff` that the tree is back to what it was.
 
 **Build:**
 

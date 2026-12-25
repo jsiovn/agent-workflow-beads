@@ -11,7 +11,7 @@ Dispatch the repo-local `code-reviewer` subagent to catch issues before they cas
 
 ## Where the reviewer lives
 
-The `code-reviewer` subagent definition is the single source of truth for the reviewer's checklist, severity rules, and output format. In this template it lives at `agents/code-reviewer.md`. The scaffold always installs it into the downstream repo at `.claude/agents/code-reviewer.md`, and, when the repo was scaffolded with `--with-omp` / `--with-opencode`, generated copies at `.omp/agents/code-reviewer.md` / `.opencode/agents/code-reviewer.md` (never edit those; edit the source and re-run `update`). If it is missing, run `agent-workflow-beads update` against the repo to install it.
+The `code-reviewer` subagent definition is the single source of truth for the reviewer's checklist, severity rules, and output format. It lives at `.claude/agents/code-reviewer.md`; a repo scaffolded with `--with-omp` / `--with-opencode` also has generated copies at `.omp/agents/code-reviewer.md` / `.opencode/agents/code-reviewer.md`. `agent-workflow-beads update` overwrites all of them, so do not edit them in this repo. If it is missing, run `agent-workflow-beads update` against the repo to install it.
 
 The prompt template at `brief.md` (alongside this `SKILL.md`) is **only** the dynamic brief — placeholders for what was built, the plan, and the SHA range. It deliberately does not repeat the checklist; the agent definition already has it.
 
@@ -83,7 +83,7 @@ Minor findings: fix them in the same loop if trivial, otherwise note them as a f
 - `SKILL.md` — this file
 - `brief.md` — the prompt template (dynamic brief only) you fill in and pass to the subagent
 
-The reviewer's standing instructions live separately at `agents/code-reviewer.md` in the template root and are deployed by the scaffold to `.claude/agents/code-reviewer.md` (plus the generated `.omp/agents/` / `.opencode/agents/` copies when those flags were used).
+The reviewer's standing instructions live separately at `.claude/agents/code-reviewer.md` (plus the generated `.omp/agents/` / `.opencode/agents/` copies when those flags were used).
 
 ## Pairing with `verification-before-completion`
 
