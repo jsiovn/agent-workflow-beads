@@ -18,7 +18,7 @@ Run a planner-only Beads session.
 7. Produce or confirm an execution plan using the discussion and any planner research findings.
 8. Keep moving autonomously through normal design uncertainty. Ask the user only when a missing decision is genuinely product-defining, preference-sensitive, or too risky to choose on the user's behalf.
 9. Once the plan is settled and ready to translate, stop once to brief the user on the final recommended plan and ask for confirmation to create Beads.
-10. After confirmation, use `beads-planner` to create or update the beads from the settled plan. If the settled plan lives in a file outside the repo (e.g. `~/.claude/plans/...`, `/tmp/...`, or anywhere not under the current working directory), tell `beads-planner` to copy it into `docs/plans/<slug>.md` and inline its content into the bead notes so teammates on other machines can read it through Dolt-synced bead state.
+10. After confirmation, use `beads-planner` to create or update the beads from the settled plan. If the settled plan lives in a file outside the repo (e.g. `~/.claude/plans/...`, `/tmp/...`, or anywhere not under the current working directory), tell `beads-planner` to inline its content into the bead notes so teammates on other machines can read it through Dolt-synced bead state.
 11. If the plan is intended for epic-scoped autonomous execution, immediately run `validate-beads` in the same planner session.
 12. If validation fails, tighten the beads, dependencies, or execution contract, then re-run `validate-beads` before ending the session.
 13. Stop after the beads are created and either validated for autonomous execution or explicitly marked as manual-only.

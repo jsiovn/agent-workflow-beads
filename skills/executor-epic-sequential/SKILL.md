@@ -21,7 +21,7 @@ Each worker starts with **zero memory** of the planner chat or of the beads that
 
 ## Worker
 
-The skill takes only the epic id. Words such as `opencode` or `herdr` from older versions of this skill are ignored; say so once. The runner is picked once, in preflight, with a command that works in any shell:
+The skill takes only the epic id. Ignore a runner name in the arguments, such as `opencode` or `herdr`, and say so once. The runner is picked once, in preflight, with a command that works in any shell:
 
 ```bash
 node -e "const e=process.env;console.log((e.HERDR_ENV==='1'?'herdr':'headless')+' '+(e.OMPCODE==='1'?'omp':e.OPENCODE==='1'?'opencode':'claude'))"

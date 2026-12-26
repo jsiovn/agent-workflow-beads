@@ -7,7 +7,7 @@ description: 'Run a full executor cycle for one bead in a fresh git worktree off
 
 Run exactly one full executor cycle for one bead, isolated in a fresh git worktree cut from the latest epic branch (`epic/<epic-bead-id>`), and deliver it as a PR that targets that epic branch.
 
-This is the preferred path when an epic has its own long-lived integration branch (so the epic can land in main as one merge), each child bead should ship as its own PR into that epic branch, **and** the main working tree has in-flight changes that must not be touched. No WIP commit, no branch switch in the main tree — all bead work happens in a sibling worktree that is created automatically and left in place after the PR opens, so the user can return to it for review comments, screenshots, or CI fixes. Removal is a separate manual step via the `cleanup-worktree` skill.
+This is the preferred path when an epic has its own long-lived integration branch (so the epic can land in the default branch as one merge), each child bead should ship as its own PR into that epic branch, **and** the main working tree has in-flight changes that must not be touched. No WIP commit, no branch switch in the main tree — all bead work happens in a sibling worktree that is created automatically and left in place after the PR opens, so the user can return to it for review comments, screenshots, or CI fixes. Removal is a separate manual step via the `cleanup-worktree` skill.
 
 ## Steps
 
@@ -115,7 +115,7 @@ This is the preferred path when an epic has its own long-lived integration branc
 
 15. If build/test fails and the fix is still in scope, return to implementation and retry. Review fixes take the same loop: fix → commit → `build-and-test` on the whole change → `verification-before-completion` (`requesting-code-review` step 3).
 
-16. After successful close, finalize the branch from within `<WORKTREE_PATH>` by following the **`finishing-a-development-branch`** skill with `<BASE_BRANCH>` = `<EPIC_BRANCH>` (not main) and the trailer lines `Epic: <EPIC_BEAD_ID>` and `Bead: <BEAD_ID>`. It verifies the branch, pushes, writes the title and the body (built from the closeout note, verification evidence included) and opens the PR. Report the PR URL.
+16. After successful close, finalize the branch from within `<WORKTREE_PATH>` by following the **`finishing-a-development-branch`** skill with `<BASE_BRANCH>` = `<EPIC_BRANCH>` (not the default branch) and the trailer lines `Epic: <EPIC_BEAD_ID>` and `Bead: <BEAD_ID>`. It verifies the branch, pushes, writes the title and the body (built from the closeout note, verification evidence included) and opens the PR. Report the PR URL.
 
 17. Stop with a concise summary: bead id, epic id, `<EPIC_BRANCH>` (PR base), `<BRANCH_NAME>`, PR URL, and the worktree path (so the user can `cd` back in for follow-up work). The main working tree was never modified. Note if the epic branch was created by this run. The worktree is left in place — use the `cleanup-worktree` skill to remove it once review comments, screenshots, and CI fixes are done.
 

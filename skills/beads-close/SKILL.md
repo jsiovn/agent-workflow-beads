@@ -74,6 +74,6 @@ In an epic run (the task prompt names an `epic/<id>` branch), follow-up and less
   ```
   Never use the `--notes` flag on a bead that has notes: it replaces them. Commit what is done and leave it on the branch; the next session re-enters through `beads-claim` (_Re-entering a Bead_).
 - When an `executor-*` orchestrator skill is driving the workflow, hand control back to it after the bead is closed.
-- Work happens on feature branches. Merging to `main` is done via PR, not local merge.
+- Work happens on feature branches. Merging to the default branch is done via PR, not local merge.
 - Live `.beads` state is local runtime. Do not treat it as something to publish through Git during normal closeout.
 - Keep the closeout note concise but concrete. It should tell a fresh downstream session what changed, how it was proven, where the result lives, and what is now safe to assume. The PR step builds the PR body from it.

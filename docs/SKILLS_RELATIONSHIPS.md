@@ -28,8 +28,8 @@ flowchart LR
         VBC[verification-before-completion]
         RCR[requesting-code-review]
         BCL[beads-close]
-        ET[executor-task<br/>orchestrator<br/>PR-per-bead → main]
-        ETW[executor-task-worktree<br/>orchestrator<br/>parallel-safe → main]
+        ET[executor-task<br/>orchestrator<br/>PR-per-bead → default branch]
+        ETW[executor-task-worktree<br/>orchestrator<br/>parallel-safe → default branch]
         EET[executor-epic-task<br/>orchestrator<br/>PR-per-bead → epic branch]
         EETW[executor-epic-task-worktree<br/>orchestrator<br/>parallel-safe → epic branch]
         EES[executor-epic-sequential<br/>orchestrator<br/>whole epic → one branch + one PR<br/>fresh headless session per bead]
@@ -74,7 +74,7 @@ flowchart LR
 | `verification-before-completion` | executor                        | Evidence-before-claims gate; change-scope gate (`<BASE>..HEAD` plus uncommitted paths, an edit after the last pass voids it) | `executor-task` orchestrators, `requesting-code-review` (after a fix), `rebase-and-push` | — |
 | `requesting-code-review`         | executor                        | Dispatch the local code-reviewer subagent (`.claude/agents/code-reviewer.md`) on `<BASE>..HEAD`; owns the fix loop: prove each finding, fix → commit → re-verify, one re-review after a Critical fix | `executor-task` orchestrators (required, not optional) | `code-reviewer` subagent; `build-and-test` → `verification-before-completion` after a fix |
 | `beads-close`                    | executor                        | Five-field closeout note (`Outcome` / `Verified` / `Decisions` / `Persisted` / `Downstream`) from a file, close the bead, follow-up and `lesson` beads; the one safe way to block a bead (`--append-notes`) | `executor-task` orchestrators, user | — |
-| `executor-task`                  | executor (orchestrator)         | One bead delivered as its own PR off a fresh branch from main | user | `beads-claim` → `writing-plans` → impl → `build-and-test` → verify → `requesting-code-review` → `beads-close` → `finishing-a-development-branch` |
+| `executor-task`                  | executor (orchestrator)         | One bead delivered as its own PR off a fresh branch from the default branch | user | `beads-claim` → `writing-plans` → impl → `build-and-test` → verify → `requesting-code-review` → `beads-close` → `finishing-a-development-branch` |
 | `executor-task-worktree`         | executor (orchestrator)         | Same as `executor-task`, but in an isolated git worktree (parallel-safe) | user                                                                      | same chain as `executor-task`                                                      |
 | `executor-epic-task`             | executor (orchestrator)         | Same as `executor-task` but branches off (and PRs into) the bead's parent epic branch `epic/<epic-bead-id>` (bead id only, no slug); auto-creates the epic branch from the default branch if missing | user                                                                      | same chain as `executor-task`                                                      |
 | `executor-epic-task-worktree`    | executor (orchestrator)         | Same as `executor-epic-task`, but in an isolated git worktree (parallel-safe; never touches the main checkout) | user                                                                      | same chain as `executor-task`                                                      |
@@ -134,7 +134,7 @@ This is the canonical 8-step chain. All four orchestrators run the same chain �
 
 |                          | Current checkout              | Isolated worktree                    |
 | ------------------------ | ----------------------------- | ------------------------------------ |
-| **PR base = main**       | `executor-task`               | `executor-task-worktree`             |
+| **PR base = default branch** | `executor-task`               | `executor-task-worktree`             |
 | **PR base = epic branch**| `executor-epic-task`          | `executor-epic-task-worktree`        |
 
 The `epic-*` variants resolve the parent epic from `bd show <BEAD_ID>` (or take an explicit epic id), branch off `epic/<epic-bead-id>` (bead id only, no slug — prevents duplicate epic branches from differing slugs), and target that same branch with `gh pr create --base`. If the epic branch does not exist, they create it from the latest default branch (the worktree variant uses `git branch` so the main tree stays untouched) and push it before cutting the feature branch.
@@ -176,10 +176,10 @@ flowchart TD
 ```mermaid
 flowchart LR
     subgraph ET[executor-task]
-        ETA[Branch off main:<br/>feat/&lt;bead-id&gt;] --> ETB[Run chain in current checkout] --> ETC([Stop])
+        ETA[Branch off default branch:<br/>feat/&lt;bead-id&gt;] --> ETB[Run chain in current checkout] --> ETC([Stop])
     end
     subgraph ETW[executor-task-worktree]
-        ETWA[Create worktree<br/>off main] --> ETWA2[Seed git-ignored<br/>.env* from main] --> ETWB[Run chain in worktree] --> ETWC[Cleanup worktree] --> ETWD([Stop])
+        ETWA[Create worktree<br/>off default branch] --> ETWA2[Seed git-ignored<br/>.env* from main] --> ETWB[Run chain in worktree] --> ETWC[Cleanup worktree] --> ETWD([Stop])
     end
     subgraph EET[executor-epic-task]
         EETA[Resolve parent epic<br/>→ epic/&lt;epic-bead-id&gt;<br/>create if missing] --> EETB[Branch off epic:<br/>feat/&lt;bead-id&gt;] --> EETC[Run chain in current checkout] --> EETD[PR --base epic/...] --> EETE([Stop])
@@ -189,7 +189,7 @@ flowchart LR
     end
 ```
 
-Use `executor-task` for the standard one-bead-per-PR rhythm into main. Use `executor-task-worktree` when you need to run multiple beads in parallel without branch interference in the main checkout. Use the `executor-epic-task` variants when the whole epic should land in main as a single merge and each child bead ships as its own PR into the epic branch.
+Use `executor-task` for the standard one-bead-per-PR rhythm into the default branch. Use `executor-task-worktree` when you need to run multiple beads in parallel without branch interference in the main checkout. Use the `executor-epic-task` variants when the whole epic should land in the default branch as a single merge and each child bead ships as its own PR into the epic branch.
 
 ### Worktree lifecycle bookends (`create-new-worktree` / `cleanup-worktree`)
 
@@ -384,7 +384,7 @@ If you're trying to learn the system from scratch, read the SKILL.md files in th
 5. `writing-plans` — the executor's most opinionated step
 6. `verification-before-completion` — why "tests pass" requires evidence
 7. `executor-task-worktree` — the parallel-safe variant
-8. `executor-epic-task` and `executor-epic-task-worktree` — same chain, but base/target the bead's parent epic branch instead of main
+8. `executor-epic-task` and `executor-epic-task-worktree` — same chain, but base/target the bead's parent epic branch instead of the default branch
 9. `executor-epic-sequential` — the same epic branch, but driving the *whole* epic: one fresh headless session per bead, skip-and-continue, one final PR
 10. `executor-epic-sequential-worktree` — the same whole-epic drive, but isolated in a sibling git worktree so the main checkout is never touched
 
