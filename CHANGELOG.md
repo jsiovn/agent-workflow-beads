@@ -4,6 +4,28 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.2] - 2026-12-27
+
+Skill rules stated once in plain wording, and two corrected paths.
+
+### Changed
+
+- `verification-before-completion`, `systematic-debugging`: state each rule once,
+  at normal volume. The "Iron Law" blocks, red-flag and rationalization lists and
+  the figures without a source are gone; current models over-apply that wording.
+  Kept as they were: the evidence table, the red-green steps, the change-scope
+  and Beads gates, the four debugging phases and the stop after three failed fixes.
+- `brainstorming`: the description and checklist no longer use "You MUST". When the
+  skill applies and what it must not do are unchanged.
+- `rebase-and-push`: the pointer to `verification-before-completion` follows its
+  new wording.
+
+### Fixed
+
+- Paths that do not exist downstream: `agents/pr-comment-fixer.md` in
+  `address-pr-comments` is `.claude/agents/pr-comment-fixer.md`, and `PRIME.md` in
+  `audit-backlog-rules` is `.beads/PRIME.md`.
+
 ## [1.6.1] - 2026-12-26
 
 Corrections to skill text that was wrong in a downstream repo or contradicted

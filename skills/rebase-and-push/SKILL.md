@@ -229,7 +229,7 @@ Recover:  git reset --hard <ORIG_HEAD_SHA>   # or: git reset --hard backup/<CURR
 
 **Pairs with:**
 
-- **`verification-before-completion`** — the required gate before the force-push. Same Iron Law: evidence before the push, always.
+- **`verification-before-completion`** — the required gate before the force-push. Same rule: evidence before the push.
 
 **Complements:**
 

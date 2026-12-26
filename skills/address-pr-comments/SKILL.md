@@ -324,6 +324,6 @@ Each iteration is one small fixup commit. Do not amend or force-push between ite
 - **`requesting-code-review`** — that skill dispatches a fresh review; this one closes the loop on review comments already received.
 - **`build-and-test`** — must pass after fixes before pushing.
 
-**Subagent:** `pr-comment-fixer` (definition in `agents/pr-comment-fixer.md`; generated omp / OpenCode copies with `--with-omp` / `--with-opencode`).
+**Subagent:** `pr-comment-fixer` (definition in `.claude/agents/pr-comment-fixer.md`; generated omp / OpenCode copies with `--with-omp` / `--with-opencode`).
 
 **Called by:** the user, manually, whenever new unresolved review comments appear on the active PR.

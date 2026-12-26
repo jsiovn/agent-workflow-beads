@@ -25,7 +25,7 @@ Do **not** use this for:
    - `CLAUDE.md`
    - `AGENTS.md`
    - `BEADS_WORKFLOW.md`
-   - `PRIME.md`
+   - `.beads/PRIME.md`
    - any `docs/conventions*.md`, `docs/architecture*.md`, or similar conventions files the user names
      Extract the concrete rules: folder layout, naming conventions, file-placement rules, required commands, forbidden patterns.
 3. List the audit set:
