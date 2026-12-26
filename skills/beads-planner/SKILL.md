@@ -18,7 +18,7 @@ Turn planning output into a Beads structure that another agent or engineer can e
    - small executable `task` beads for implementation work
    - `bug` beads for concrete broken behavior
    - `chore` beads for tooling, cleanup, or maintenance work
-   - parent all child beads under the epic with `--type parent-child`: `bd dep add <child-id> <epic-id> --type parent-child`. The default `blocks` dependency type is rejected when the target is an epic (`Error: tasks can only block other tasks, not epics`). For task-to-task ordering inside the epic, the default `blocks` type is correct — use it for those edges.
+   - parent all child beads under the epic with `--type parent-child`: `bd dep add <child-id> <epic-id> --type parent-child`. Never leave out `--type` here: `bd` accepts the default `blocks` type onto an epic without an error, but the task is then not a child of the epic and stays out of `bd ready` while the epic is open. For task-to-task ordering inside the epic, the default `blocks` type is correct — use it for those edges.
 4. Add dependencies explicitly instead of relying on ordering in prose.
 5. Include validation work as its own bead when it is meaningful:
    - tests

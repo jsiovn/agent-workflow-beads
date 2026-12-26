@@ -102,7 +102,7 @@ plan-beads → brainstorming → (planner-research, optional) → beads-planner 
 **Execution** — pick up one bead, ship one PR:
 
 ```
-executor-task                # default: PR into main
+executor-task                # default: PR into the default branch
 executor-task-worktree       # same, in an isolated worktree (parallel-safe)
 executor-epic-task           # bead belongs to an epic — PR into the epic branch
 executor-epic-sequential <epic-id>   # run a WHOLE epic on one branch, fresh session per bead, one PR
@@ -147,9 +147,9 @@ Other useful skills you'll reach for:
 | Skill                           | What it does                                                                               | When to use                                                                            |
 | ------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
 | `beads-claim`                   | Finds and claims a ready bead, reports its base commit, and re-enters a blocked or in-progress bead from its trail | Start of an executor session                                                           |
-| `executor-task`                 | Full cycle for one bead on a fresh `feat/<bead-id>` branch off main + opens a PR into main | One-bead-per-PR delivery rhythm                                                        |
+| `executor-task`                 | Full cycle for one bead on a fresh `feat/<bead-id>` branch off the default branch + opens a PR into it | One-bead-per-PR delivery rhythm                                                        |
 | `executor-task-worktree`        | Same as `executor-task` but runs in an isolated git worktree                               | When you need to run multiple beads in parallel without branch interference            |
-| `executor-epic-task`            | Same as `executor-task` but branches off (and PRs into) the bead's parent epic branch      | Epic delivered as one merge to main; each child bead ships as its own PR into the epic |
+| `executor-epic-task`            | Same as `executor-task` but branches off (and PRs into) the bead's parent epic branch      | Epic delivered as one merge to the default branch; each child bead ships as its own PR into the epic |
 | `executor-epic-task-worktree`   | Same as `executor-epic-task` but runs in an isolated git worktree                          | Epic flow + parallel beads + main tree must stay untouched                             |
 | `executor-epic-sequential`      | Runs **every** ready bead of one epic sequentially on a single `epic/<epic-bead-id>` branch — each bead in a fresh worker session (a Herdr agent you start, or a headless run of your CLI); blocked beads are skipped; ends with one PR to the default branch | Deliver a whole epic unattended as one branch + one PR, instead of one bead at a time |
 | `executor-epic-sequential-worktree` | Same as `executor-epic-sequential` but runs in a sibling git worktree (`../<repo>-epic-<epic-bead-id>`) and never touches the main checkout; leaves the worktree in place for the PR's follow-up | Deliver a whole epic unattended as one branch + one PR while the main tree keeps its in-flight work |
